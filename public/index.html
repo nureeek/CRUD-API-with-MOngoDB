@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Blog API</title>
+</head>
+<body>
+  <h1>Create Blog</h1>
+
+  <input id="title" placeholder="Title"><br><br>
+  <textarea id="body" placeholder="Body"></textarea><br><br>
+  <input id="author" placeholder="Author"><br><br>
+
+  <button onclick="createBlog()">Create</button>
+
+  <script>
+    async function createBlog() {
+      const title = document.getElementById('title').value;
+      const body = document.getElementById('body').value;
+      const author = document.getElementById('author').value;
+
+      const res = await fetch('/api/blogs', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ title, body, author })
+      });
+
+      alert('Blog created');
+    }
+  </script>
+</body>
+</html>
